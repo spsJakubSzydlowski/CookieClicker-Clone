@@ -1,0 +1,57 @@
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+main {
+	display: grid;
+	grid-template-columns: 1fr 1fr 1fr;
+	grid-template-rows: 100vh;
+}
+
+.clicking-section {
+	display: flex;
+	flex-direction: column;
+	background-color: rgb(48, 63, 75);
+	align-items: center;
+	justify-content: space-around;
+}
+
+.clicking-section p {
+	color: white;
+	text-shadow: 2px 1px 1px black;
+	font-size: 2.5rem;
+}
+
+.clicking-section .cps-text {
+	font-size: 1.2rem;
+}
+
+.clicking-section button {
+	padding: 175px;
+}
+
+.options-section {
+    display: flex;
+	background-color: rgb(27, 36, 43);
+	color: white;
+    justify-content: center;
+    font-size: 2rem;
+}
+
+.options-section p {
+    margin-top: 1rem;
+}
+
+.upgrades-section {
+    display: flex;
+	background-color: rgb(48, 63, 75);
+	color: white;
+    justify-content: center;
+    font-size: 2rem;
+}
+
+.upgrades-section p {
+    margin-top: 1rem;
+}
