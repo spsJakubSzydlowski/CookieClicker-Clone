@@ -24,6 +24,10 @@ main {
 	font-size: 2.5rem;
 }
 
+.clicking-section .information-texts {
+	text-align: center;
+}
+
 .clicking-section .cps-text {
 	font-size: 1.2rem;
 }
@@ -48,10 +52,26 @@ main {
     display: flex;
 	background-color: rgb(48, 63, 75);
 	color: white;
-    justify-content: center;
+    align-items: center;
     font-size: 2rem;
+	flex-direction: column;
 }
 
 .upgrades-section p {
-    margin-top: 1rem;
+    margin: 1rem 0;
 }
+
+.upgrades-section .buildings {
+	display: flex;
+	flex-direction: column;
+}
+
+.building {
+	display: flex;
+	flex-direction: row;
+	justify-content: space-between;
+	width: 400px;
+	height: 50px;
+	padding: 0rem 1rem;
+}
+
