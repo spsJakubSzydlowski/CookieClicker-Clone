@@ -24,7 +24,7 @@ var game_state = {
 	cps: 0,
 	buildings_amount: {
 		cursor: 0,
-		grandma: 1,
+		grandma: 0,
 	},
 }
 
