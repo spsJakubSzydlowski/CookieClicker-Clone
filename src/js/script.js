@@ -1,58 +1,90 @@
-const clickButton = document.querySelector('.cookie-button')
-const cookies_text = document.querySelector('.cookies-text')
-const cps_text = document.querySelector('.cps-text')
+const clickButton = document.querySelector('.bit-button')
+const bits_text = document.querySelector('.bits-text')
+const bps_text = document.querySelector('.bps-text')
 
 const upgrades_section = document.querySelector('.upgrades-section')
 
-var getCookiesInterval = window.setInterval(getCookiesPerSecond, 50)
+const tickValue = 50
+var getBitsInterval = window.setInterval(getBitsPerSecond, tickValue)
 
 var buildings = [
 	{
-		id: 'cursor',
+		id: 'txt',
 		base_price: 15,
-		base_cps: 0.1,
+		base_bps: 0.1,
 	},
 	{
-		id: 'grandma',
+		id: 'bin',
 		base_price: 100,
-		base_cps: 1,
+		base_bps: 1,
+	},
+	{
+		id: 'jpg',
+		base_price: 1250,
+		base_bps: 8,
+	},
+	{
+		id: 'png',
+		base_price: 14000,
+		base_bps: 46,
+	},
+	{
+		id: 'mp3',
+		base_price: 70000,
+		base_bps: 272,
+	},
+	{
+		id: 'pdf',
+		base_price: 420000,
+		base_bps: 1600,
+	},
+	{
+		id: 'mp4',
+		base_price: 3200000,
+		base_bps: 9800,
+	},
+	{
+		id: 'iso',
+		base_price: 24000000,
+		base_bps: 59000,
+	},
+	{
+		id: 'zip',
+		base_price: 180000000,
+		base_bps: 360000,
+	},
+	{
+		id: 'sql',
+		base_price: 1100000000,
+		base_bps: 2100000,
 	},
 ]
 
-var game_state = {
-	cookies: 0,
-	cps: 0,
-	buildings_amount: {
-		cursor: 0,
-		grandma: 0,
-	},
-}
-
 clickButton.addEventListener('click', (e) => {
-	changeCookieCount(1)
+	changeBitCount(1)
 })
 
-function changeCookieCount(amount) {
-	game_state.cookies += amount
+function changeBitCount(amount) {
+	game_state.bits += amount
 
-	updateCookiesTexts()
+	updateBitsTexts()
 	updateShop()
 }
 
-function updateCookiesTexts() {
-	cookies_text.textContent = game_state.cookies.toFixed(0) + ' cookies'
-	cps_text.textContent = game_state.cps.toPrecision(1) + ' cookies per second'
+function updateBitsTexts() {
+	bits_text.textContent = formatNumber(game_state.bits) + ' bits'
+	bps_text.textContent = formatNumber(game_state.bps) + ' bits per second'
 }
 
-function getCookiesPerSecond() {
+function getBitsPerSecond() {
 	var amount = 0
 	buildings.forEach((building) => {
-		amount += building.base_cps * game_state.buildings_amount[building.id]
+		amount += building.base_bps * game_state.buildings_amount[building.id]
 	})
 
-	game_state.cps = amount
+	game_state.bps = amount
 
-	changeCookieCount(amount / 20)
+	changeBitCount(amount / (1000 / tickValue))
 }
 
 function calculateBuildingPrice(building) {
@@ -61,7 +93,7 @@ function calculateBuildingPrice(building) {
 }
 
 function buyBuilding(building, price) {
-	changeCookieCount(-price)
+	changeBitCount(-price)
 	game_state.buildings_amount[building.id] += 1
 }
 
@@ -71,10 +103,14 @@ function updateShop() {
 		if (!button) return
 
 		const price = calculateBuildingPrice(building)
-		const available = game_state.cookies - price >= 0
+		const available = game_state.bits >= price
 
 		button.disabled = !available
-		button.innerHTML = `<p>${game_state.buildings_amount[building.id]}</p><p>${building.id}</p><p>${price}</p>`
+		button.innerHTML = `
+		<span>${formatNumber(game_state.buildings_amount[building.id])}</span>
+		<span>${building.id}</span>
+		<span>${formatNumber(price)}</span>
+		`
 	})
 }
 
@@ -92,8 +128,7 @@ function initShop() {
 
 		button.addEventListener('click', (e) => {
 			const currentPrice = calculateBuildingPrice(building)
-			console.log(currentPrice)
-			if (game_state.cookies >= currentPrice) 
+			if (game_state.bits >= currentPrice)
 				buyBuilding(building, currentPrice)
 		})
 
@@ -101,6 +136,20 @@ function initShop() {
 	})
 
 	updateShop()
+}
+
+function formatNumber(value, locale = 'en-EN') {
+	if (value > 1e3) {
+		return new Intl.NumberFormat(locale, {
+			minimumFractionDigits: 0,
+			maximumFractionDigits: 0,
+		}).format(value)
+	} else {
+		return new Intl.NumberFormat(locale, {
+			minimumFractionDigits: 0,
+			maximumFractionDigits: 1,
+		}).format(value)
+	}
 }
 
 initShop()
